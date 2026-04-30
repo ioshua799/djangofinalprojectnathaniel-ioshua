@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Detail{% endblock %}
+
+{% block content %}
+<h1>{{ doctor.first_name }} {{ doctor.last_name }}</h1>
+<dl class="row">
+    <dt class="col-sm-3">Specialty</dt>
+    <dd class="col-sm-9">{{ doctor.specialty }}</dd>
+    <dt class="col-sm-3">Phone</dt>
+    <dd class="col-sm-9">{{ doctor.phone }}</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">{{ doctor.email }}</dd>
+    <dt class="col-sm-3">License Number</dt>
+    <dd class="col-sm-9">{{ doctor.license_number }}</dd>
+</dl>
+<a href="{% url 'doctors:doctor_update' doctor.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'doctors:doctor_delete' doctor.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'doctors:doctor_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

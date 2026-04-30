@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointment Detail{% endblock %}
+
+{% block content %}
+<h1>Appointment Detail</h1>
+<dl class="row">
+    <dt class="col-sm-3">Patient</dt>
+    <dd class="col-sm-9">{{ appointment.patient }}</dd>
+    <dt class="col-sm-3">Doctor</dt>
+    <dd class="col-sm-9">{{ appointment.doctor }}</dd>
+    <dt class="col-sm-3">Date & Time</dt>
+    <dd class="col-sm-9">{{ appointment.date_time }}</dd>
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">
+        <span class="badge 
+            {% if appointment.status == 'scheduled' %}bg-primary
+            {% elif appointment.status == 'completed' %}bg-success
+            {% elif appointment.status == 'cancelled' %}bg-warning
+            {% else %}bg-danger{% endif %}">
+            {{ appointment.get_status_display }}
+        </span>
+    </dd>
+    <dt class="col-sm-3">Notes</dt>
+    <dd class="col-sm-9">{{ appointment.notes|linebreaks }}</dd>
+    <dt class="col-sm-3">Created At</dt>
+    <dd class="col-sm-9">{{ appointment.created_at }}</dd>
+</dl>
+<a href="{% url 'appointments:appointment_update' appointment.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'appointments:appointment_delete' appointment.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'appointments:appointment_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

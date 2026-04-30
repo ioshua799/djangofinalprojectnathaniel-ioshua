@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Detail{% endblock %}
+
+{% block content %}
+<h1>{{ patient.first_name }} {{ patient.last_name }}</h1>
+<dl class="row">
+    <dt class="col-sm-3">Date of Birth</dt>
+    <dd class="col-sm-9">{{ patient.date_of_birth }}</dd>
+    <dt class="col-sm-3">Phone</dt>
+    <dd class="col-sm-9">{{ patient.phone }}</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">{{ patient.email }}</dd>
+    <dt class="col-sm-3">Address</dt>
+    <dd class="col-sm-9">{{ patient.address }}</dd>
+</dl>
+<a href="{% url 'patients:patient_update' patient.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'patients:patient_delete' patient.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'patients:patient_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

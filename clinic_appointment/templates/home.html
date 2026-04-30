@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Clinic Appointment System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Welcome to the Clinic Appointment System</h1>
+        <p>This system allows you to manage patients, doctors, and appointments efficiently.</p>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Patients</h5>
+                        <p class="card-text">Manage patient records.</p>
+                        <a href="{% url 'patients:patient_list' %}" class="btn btn-primary">View Patients</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Doctors</h5>
+                        <p class="card-text">Manage doctor information.</p>
+                        <a href="{% url 'doctors:doctor_list' %}" class="btn btn-primary">View Doctors</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Appointments</h5>
+                        <p class="card-text">Schedule and manage appointments.</p>
+                        <a href="{% url 'appointments:appointment_list' %}" class="btn btn-primary">View Appointments</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
